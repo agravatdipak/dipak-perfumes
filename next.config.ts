@@ -6,6 +6,7 @@ const base = process.env.PAGES_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
   output: "export",
+  env: { NEXT_PUBLIC_BASE_PATH: base },
   basePath: base,
   assetPrefix: base || undefined,
   images: { unoptimized: true },

@@ -5,6 +5,17 @@ import { useEffect, useId, useRef, useState } from "react";
 /* ---------- Bottle art: self-contained SVG, tinted per product ----------
    Mock imagery stand-in. Replace <BottleArt> with real <Image> when photos
    are ready — components only reference it by product slug/accent. */
+const PHOTOS: Record<string, string> = {
+  "#684b3c": "noir-oud",
+  "#b79a70": "ivory-bloom",
+  "#8a8277": "cedre-91",
+  "#c9a84c": "citral-lumen",
+  "#a9772f": "amber-reverie",
+  "#4f7a78": "marine-vetiver",
+  "#7d3b4c": "rose-noir",
+  "#8a4b2f": "spice-route",
+};
+
 export function BottleArt({
   accent,
   label,
@@ -14,9 +25,21 @@ export function BottleArt({
   label?: string;
   className?: string;
 }) {
+  const photo = PHOTOS[accent.toLowerCase()];
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const u = (n: string) => `${n}${uid}`;
   const ref = (n: string) => `url(#${u(n)})`;
+  if (photo) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/products/${photo}.webp`}
+        alt={label ?? "Perfume bottle"}
+        className={`${className} w-auto aspect-[300/448] object-contain mix-blend-multiply`}
+        draggable={false}
+      />
+    );
+  }
   const body = "M70 104 Q70 92 82 90 L138 90 Q150 92 150 104 L150 250 Q150 266 134 266 L86 266 Q70 266 70 250 Z";
   return (
     <svg viewBox="0 0 220 300" className={className} role="img" aria-label={label ?? "Perfume bottle"}>
