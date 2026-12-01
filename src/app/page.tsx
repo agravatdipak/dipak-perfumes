@@ -27,7 +27,7 @@ export default function Home() {
           style={{ background: "radial-gradient(90% 70% at 70% 30%, #684b3c55, transparent 60%), radial-gradient(70% 60% at 20% 80%, #b79a7033, transparent 60%)" }} />
         <div className="wrap relative grid md:grid-cols-2 gap-10 items-center pt-24">
           <div>
-            <Reveal><p className="eyebrow mb-6">Dipak Perfumes — Est. India</p></Reveal>
+            <Reveal><p className="eyebrow mb-6">Sugandh Perfumes — Est. India</p></Reveal>
             <Reveal delay={80}>
               <h1 className="serif text-[clamp(2.8rem,7vw,5.5rem)] leading-[0.95]">
                 Scent as a<br />quiet signature.
@@ -123,7 +123,7 @@ export default function Home() {
             <p className="eyebrow mb-4">Our philosophy</p>
             <h2 className="serif text-4xl md:text-5xl leading-tight">Perfume, made slowly.</h2>
             <p className="mt-6 text-stone leading-relaxed">
-              We began with a simple belief: a fragrance should feel personal, not loud. Each Dipak scent is built around one idea — a single flower, a wood, a memory — and refined until nothing unnecessary remains.
+              We began with a simple belief: a fragrance should feel personal, not loud. Each Sugandh scent is built around one idea — a single flower, a wood, a memory — and refined until nothing unnecessary remains.
             </p>
             <p className="mt-4 text-stone leading-relaxed">
               Oils are matured, blended in small batches and bottled by hand. The result is scent with depth and restraint, meant to live close to the skin.
@@ -143,7 +143,7 @@ export default function Home() {
       {/* ===== WHY CHOOSE US ===== */}
       <section className="section wrap">
         <Reveal className="text-center mb-12">
-          <p className="eyebrow mb-3">Why Dipak</p>
+          <p className="eyebrow mb-3">Why Sugandh</p>
           <h2 className="serif text-4xl md:text-5xl">Held to a quieter standard</h2>
         </Reveal>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-obsidian/10">

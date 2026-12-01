@@ -41,7 +41,7 @@ export default function Header() {
         </button>
 
         <Link href="/" className="serif text-2xl md:text-3xl tracking-wide lg:mr-4">
-          DIPAK<span className="text-champagne">.</span>
+          SUGANDH<span className="text-champagne">.</span>
         </Link>
 
         <nav className="hidden lg:flex items-center gap-7 text-[0.72rem] tracking-[0.18em] uppercase font-medium">

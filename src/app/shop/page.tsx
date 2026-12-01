@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import ShopClient from "./ShopClient";
 
-export const metadata = { title: "Shop — Dipak Perfumes" };
+export const metadata = { title: "Shop — Sugandh Perfumes" };
 
 export default function ShopPage() {
   return (

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Reveal, BottleArt } from "@/components/ui";
 
-export const metadata = { title: "Our Story — Dipak Perfumes" };
+export const metadata = { title: "Our Story — Sugandh Perfumes" };
 
 export default function StoryPage() {
   return (
@@ -10,7 +10,7 @@ export default function StoryPage() {
         <div className="wrap max-w-3xl text-center">
           <Reveal><p className="eyebrow mb-5">Our Story</p></Reveal>
           <Reveal delay={80}><h1 className="serif text-5xl md:text-7xl leading-[0.95]">Built around a single idea.</h1></Reveal>
-          <Reveal delay={160}><p className="mt-7 text-stone leading-relaxed">Dipak Perfumes began in a small workshop with one conviction — that a fragrance should feel like a personal signature, not a performance. We make scent slowly, and we make it honestly.</p></Reveal>
+          <Reveal delay={160}><p className="mt-7 text-stone leading-relaxed">Sugandh Perfumes began in a small workshop with one conviction — that a fragrance should feel like a personal signature, not a performance. We make scent slowly, and we make it honestly.</p></Reveal>
         </div>
       </section>
 

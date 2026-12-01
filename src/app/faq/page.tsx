@@ -1,4 +1,4 @@
-export const metadata = { title: "FAQs — Dipak Perfumes" };
+export const metadata = { title: "FAQs — Sugandh Perfumes" };
 
 const FAQS = [
   ["How long do the fragrances last?", "Each product page lists an approximate longevity in hours and a projection rating, so you know what to expect before buying."],

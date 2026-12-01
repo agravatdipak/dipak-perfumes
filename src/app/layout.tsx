@@ -18,7 +18,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Dipak Perfumes — Fragrances Poured by Hand",
+  title: "Sugandh Perfumes — Fragrances Poured by Hand",
   description:
     "Small-batch luxury fragrances. Discover oud, floral, woody and amber perfumes composed and bottled in India.",
 };

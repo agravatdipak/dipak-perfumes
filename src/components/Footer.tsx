@@ -14,7 +14,7 @@ export default function Footer() {
       <div className="wrap section !pb-10">
         <div className="grid gap-12 md:grid-cols-[1.5fr_repeat(3,1fr)]">
           <div>
-            <p className="serif text-3xl mb-4">DIPAK<span className="text-champagne">.</span></p>
+            <p className="serif text-3xl mb-4">SUGANDH<span className="text-champagne">.</span></p>
             <p className="text-stone text-sm max-w-xs leading-relaxed">
               Fragrances composed in small batches, poured by hand. Scent as a quiet signature.
             </p>
@@ -40,7 +40,7 @@ export default function Footer() {
           ))}
         </div>
         <div className="mt-14 pt-6 border-t border-ivory/10 flex flex-col sm:flex-row justify-between gap-4 text-xs text-stone">
-          <p>© 2026 Dipak Perfumes. All rights reserved.</p>
+          <p>© 2026 Sugandh Perfumes. All rights reserved.</p>
           <div className="flex gap-5">
             <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-ivory">Instagram</a>
             <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" className="hover:text-ivory">WhatsApp</a>

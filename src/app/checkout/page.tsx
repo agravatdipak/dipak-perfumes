@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useStore, cartLines } from "@/lib/store";
 import { inr } from "@/lib/products";
 
-const COUPONS: Record<string, number> = { WELCOME10: 0.1, DIPAK15: 0.15 };
+const COUPONS: Record<string, number> = { WELCOME10: 0.1, SUGANDH15: 0.15 };
 const PAYMENTS = ["UPI", "Credit / Debit Card", "Net Banking", "Wallet", "Cash on Delivery"];
 
 export default function CheckoutPage() {

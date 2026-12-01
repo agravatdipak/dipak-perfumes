@@ -11,7 +11,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = getProduct(slug);
-  return { title: p ? `${p.name} — Dipak Perfumes` : "Not found" };
+  return { title: p ? `${p.name} — Sugandh Perfumes` : "Not found" };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

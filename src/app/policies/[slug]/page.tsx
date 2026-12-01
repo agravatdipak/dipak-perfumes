@@ -33,7 +33,7 @@ const POLICIES: Record<string, { title: string; body: string[] }> = {
     body: [
       "By using this website you agree to these terms. Prices are in INR and include applicable taxes unless stated.",
       "We reserve the right to refuse or cancel orders in case of pricing errors or stock issues.",
-      "All brand content, imagery and fragrance names are the property of Dipak Perfumes.",
+      "All brand content, imagery and fragrance names are the property of Sugandh Perfumes.",
       "This is placeholder text — replace with your reviewed legal copy before launch.",
     ],
   },
