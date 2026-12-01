@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* ===== Design tokens ===== */
+:root {
+  --obsidian: #171614;
+  --ivory: #f3eee5;
+  --champagne: #b79a70;
+  --champagne-dark: #9d815a;
+  --cocoa: #684b3c;
+  --stone: #8a8277;
+  --white: #ffffff;
+
+  --bg: var(--ivory);
+  --fg: var(--obsidian);
+}
+
+@theme inline {
+  --color-obsidian: var(--obsidian);
+  --color-ivory: var(--ivory);
+  --color-champagne: var(--champagne);
+  --color-champagne-dark: var(--champagne-dark);
+  --color-cocoa: var(--cocoa);
+  --color-stone: var(--stone);
+
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-manrope);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, .serif {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Uppercase editorial labels */
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--champagne-dark);
+}
+
+/* Section rhythm */
+.section {
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+.wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 2rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+.btn-solid {
+  background: var(--obsidian);
+  color: var(--ivory);
+}
+.btn-solid:hover {
+  background: var(--cocoa);
+}
+.btn-gold {
+  background: var(--champagne);
+  color: var(--obsidian);
+}
+.btn-gold:hover {
+  background: var(--champagne-dark);
+}
+.btn-outline {
+  border-color: currentColor;
+  background: transparent;
+}
+.btn-outline:hover {
+  background: var(--obsidian);
+  color: var(--ivory);
+  border-color: var(--obsidian);
+}
+
+/* Fade-up on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Hide scrollbars on horizontal rails */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
