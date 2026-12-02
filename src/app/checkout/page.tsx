@@ -18,6 +18,8 @@ export default function CheckoutPage() {
   const [couponMsg, setCouponMsg] = useState("");
   const [pay, setPay] = useState(PAYMENTS[0]);
   const [placed, setPlaced] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
   const discount = applied ? Math.round(subtotal * applied.rate) : 0;
   const afterDisc = subtotal - discount;
@@ -30,15 +32,44 @@ export default function CheckoutPage() {
     else { setApplied(null); setCouponMsg("Invalid code"); }
   };
 
-  const placeOrder = (e: React.FormEvent) => {
+  const placeOrder = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Mock order creation. Real build: POST to /api/orders, and for online
-    // payment create a Razorpay order server-side and verify the signature on
-    // the server before marking paid. COD can be placed directly.
-    const id = "DP" + Date.now().toString().slice(-8);
-    setPlaced(id);
-    clearCart();
-    window.scrollTo(0, 0);
+    // COD saves the order directly. shortcut: online payments still just save the
+    // order (no charge) until Razorpay is wired — create a Razorpay order
+    // server-side and verify the signature before marking paid.
+    setError("");
+    setSubmitting(true);
+    const f = new FormData(e.currentTarget);
+    const payload = {
+      customer_name: f.get("name"),
+      phone: f.get("phone"),
+      email: f.get("email"),
+      address: [f.get("address"), f.get("city"), f.get("state"), f.get("pin"), f.get("country")]
+        .filter(Boolean).join(", "),
+      payment_method: pay,
+      coupon: applied?.code ?? null,
+      discount,
+      items: lines.map((l) => ({
+        slug: l.item.slug, name: l.product.name, ml: l.item.ml,
+        qty: l.item.qty, price: l.lineTotal / l.item.qty,
+      })),
+    };
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Could not place order");
+      setPlaced(data.id);
+      clearCart();
+      window.scrollTo(0, 0);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not place order");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (placed) {
@@ -70,14 +101,14 @@ export default function CheckoutPage() {
 
         <p className="eyebrow !text-obsidian mb-4">Contact & delivery</p>
         <div className="grid sm:grid-cols-2 gap-3">
-          <input required placeholder="Full name" className={field} />
-          <input required type="tel" placeholder="Phone number" className={field} />
-          <input required type="email" placeholder="Email" className={`${field} sm:col-span-2`} />
-          <input required placeholder="Address" className={`${field} sm:col-span-2`} />
-          <input required placeholder="City" className={field} />
-          <input required placeholder="State" className={field} />
-          <input required placeholder="PIN code" className={field} />
-          <input defaultValue="India" placeholder="Country" className={field} />
+          <input required name="name" placeholder="Full name" className={field} />
+          <input required name="phone" type="tel" placeholder="Phone number" className={field} />
+          <input required name="email" type="email" placeholder="Email" className={`${field} sm:col-span-2`} />
+          <input required name="address" placeholder="Address" className={`${field} sm:col-span-2`} />
+          <input required name="city" placeholder="City" className={field} />
+          <input required name="state" placeholder="State" className={field} />
+          <input required name="pin" placeholder="PIN code" className={field} />
+          <input name="country" defaultValue="India" placeholder="Country" className={field} />
           <textarea placeholder="Delivery instructions (optional)" className={`${field} sm:col-span-2`} rows={2} />
         </div>
 
@@ -117,9 +148,10 @@ export default function CheckoutPage() {
           <div className="flex justify-between font-semibold text-lg border-t border-obsidian/10 pt-3"><span>Total</span><span>{inr(total)}</span></div>
         </div>
 
-        <button type="submit" className="btn btn-solid w-full mt-6">
-          {pay === "Cash on Delivery" ? "Place order" : `Pay ${inr(total)}`}
+        <button type="submit" disabled={submitting} className="btn btn-solid w-full mt-6 disabled:opacity-60">
+          {submitting ? "Placing…" : pay === "Cash on Delivery" ? "Place order" : `Pay ${inr(total)}`}
         </button>
+        {error && <p className="text-xs text-red-700 mt-3">{error}</p>}
       </aside>
     </form>
   );
